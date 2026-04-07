@@ -1,0 +1,36 @@
+/**
+ * CMOS Universal UI Styles
+ * These styles provide the base for progress bars, block transitions, and slide layouts
+ */
+
+#cmos-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #10b981, #34d399);
+    /* Standard CMOS Green */
+    width: 0%;
+    z-index: 2000;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-cmos-block] {
+    display: none;
+    flex-direction: column;
+    opacity: 0;
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    transform: translateY(10px);
+}
+
+[data-cmos-block].active {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Base resets for mobile-first responsiveness can go here */
+#module-container {
+    position: relative;
+    overflow: hidden;
+}

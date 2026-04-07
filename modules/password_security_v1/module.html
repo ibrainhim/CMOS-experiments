@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMOS - Password Security</title>
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap">
+    <!-- SDK UI Framework -->
+    <link rel="stylesheet" href="../../sdk/ui/ui.css">
+    <!-- Module Style -->
+    <link rel="stylesheet" href="module.css">
+</head>
+
+<body>
+    <div id="cmos-progress-bar"></div>
+
+    <div id="module-container">
+        <!-- Slide 1: Passphrases -->
+        <section data-cmos-block="pass_read" class="active">
+            <h1>Passphrase<br>Mastery</h1>
+            <p id="intro-text">
+                The era of "passwords" is over. Modern security relies on <strong>passphrases</strong>—multi-word
+                sequences that are computationally expensive for machines but effortless for humans.
+                Learn why length matters more than complexity in a brute-force landscape.
+            </p>
+            <div class="password-meter">
+                <input type="text" id="p-input" placeholder="Type a passphrase..."
+                    style="width: 100%; background: transparent; border: none; font-size: 1.4rem; color: #fff; outline:none; font-family: 'Outfit';">
+                <div class="indicator">
+                    <div id="indicator-fill"></div>
+                </div>
+            </div>
+            <p id="warning" class="warning"></p>
+            <button class="btn" id="btn-intro">Mastery Achieved</button>
+        </section>
+
+        <!-- Slide 2: MFA -->
+        <section data-cmos-block="mfa_understand">
+            <h1>Layered<br>Defense (MFA)</h1>
+            <p>MFA ensures that even with a perfect passphrase, your identity remains multi-proven. Tap to explore the
+                hierarchy of authentication.</p>
+            <div class="mfa-nodes">
+                <div class="node" id="node-sms">
+                    <h3>SMS Code</h3>
+                    <p>Fallback only. Sensitive to SIM swap attacks.</p>
+                </div>
+                <div class="node" id="node-app">
+                    <h3>Auth App</h3>
+                    <p>Secure TOTP codes (Google, Microsoft, Authy).</p>
+                </div>
+                <div class="node" id="node-key">
+                    <h3>Hardware Token</h3>
+                    <p>YubiKey / WebAuthn. The gold standard.</p>
+                </div>
+            </div>
+            <button class="btn" id="btn-mfa">Certification Step</button>
+        </section>
+
+        <!-- Slide 3: Certification -->
+        <section data-cmos-block="certified">
+            <h1>Finalization</h1>
+            <p>You have demonstrated engagement with our credential policy architecture. Your session data is ready for
+                upload.</p>
+            <button class="btn" id="btn-finish">SEAL & SUBMIT</button>
+        </section>
+    </div>
+
+    <!-- 💡 SDK & UI BUNDLES -->
+    <script src="../../sdk/sdk.bundle.js"></script>
+    <script src="../../sdk/ui/ui.js"></script>
+
+    <!-- 🏗️ MODULE IMPLEMENTATION -->
+    <script src="module.js"></script>
+</body>
+
+</html>

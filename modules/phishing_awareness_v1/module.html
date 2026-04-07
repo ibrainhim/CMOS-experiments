@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMOS - Phishing Awareness</title>
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;600;800&display=swap">
+    <!-- SDK UI Framework -->
+    <link rel="stylesheet" href="../../sdk/ui/ui.css">
+    <!-- Module CSS (External) -->
+    <link rel="stylesheet" href="module.css">
+</head>
+
+<body>
+    <div id="cmos-progress-bar"></div>
+
+    <div id="module-container">
+        <!-- 
+            [SPEC] CMOS MODULE STRUCTURE 
+            Externalized logic: sdk.bundle.js, ui.js, module.js
+            Structural visibility managed via [data-cmos-block] index
+        -->
+
+        <!-- Block 1: Discovery -->
+        <section id="intro" data-cmos-block="intro_read">
+            <h1>Discovery &<br>Deception</h1>
+            <p id="intro-content">
+                Phishing remains the primary entry point for 90% of breaches. Attackers exploit psychological
+                triggers—urgency, trust, and fear—to infiltrate secured systems. In this segment, we expose
+                the anatomy of a modern phishing campaign and how to spot a "spoofed" digital identity.
+            </p>
+            <p id="warning-intro" class="warning" style="opacity: 0; transition: 0.3s;"></p>
+            <button id="btn-intro" class="btn">INITIALIZE MODULE</button>
+        </section>
+
+        <!-- Block 2: Insight -->
+        <section id="video-slide" data-cmos-block="video_watched">
+            <h1>Expert Insight</h1>
+            <p>Listen closely as our security lab demonstrates a live breach simulation.</p>
+            <div id="video-container">
+                <span id="video-mock" style="color: grey; cursor: pointer; font-family: monospace;">[
+                    CLICK_TO_INIT_SIMULATION ]</span>
+            </div>
+            <button id="btn-video" class="btn" style="display: none;">CONTINUE</button>
+        </section>
+
+        <!-- Block 3: Certification -->
+        <section id="summary" data-cmos-block="module_done">
+            <h1>Certification<br>Pending</h1>
+            <p>You have demonstrated engagement with the core module requirements. Your session data is now ready for
+                integrity validation.</p>
+            <button id="btn-finish" class="btn">CERTIFY & EXIT</button>
+        </section>
+    </div>
+
+    <!-- 💡 SDK & UI BUNDLES -->
+    <script src="../../sdk/sdk.bundle.js"></script>
+    <script src="../../sdk/ui/ui.js"></script>
+
+    <!-- 🏗️ MODULE IMPLEMENTATION -->
+    <script src="module.js"></script>
+</body>
+
+</html>

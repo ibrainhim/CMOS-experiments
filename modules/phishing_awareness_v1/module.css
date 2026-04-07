@@ -1,0 +1,77 @@
+/*
+ * Phishing Awareness CSS
+ * Premium dark theme for CMOS module
+ */
+:root {
+    --primary: #4f46e5;
+    --bg: #0b0e14;
+    --surface: #151921;
+    --card-border: rgba(255, 255, 255, 0.08);
+    --text: #e2e8f0;
+    --accent: #60a5fa;
+    --error: #f43f5e;
+}
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: radial-gradient(circle at top left, #0f172a, #020617);
+    color: var(--text);
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#cmos-progress-bar {
+    position: fixed; top: 0; left: 0; height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    width: 0%;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1000;
+}
+
+[data-cmos-block] {
+    display: none;
+    width: 90%;
+    max-width: 850px;
+    background: var(--surface);
+    padding: 3.5rem;
+    border-radius: 2rem;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.6);
+    animation: slideUp 0.8s forwards ease-out;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 { font-size: 2.8rem; font-weight: 800; color: #fff; margin-bottom: 1.5rem; letter-spacing: -0.04em; }
+p { font-size: 1.25rem; line-height: 1.8; color: #94a3b8; font-weight: 300; }
+
+.btn {
+    appearance: none; border: none;
+    background: var(--primary);
+    color: white;
+    padding: 1.25rem 3rem;
+    border-radius: 1rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-top: 2rem;
+    display: inline-block;
+}
+
+.btn:hover { transform: translateY(-3px); box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.4); background: #6366f1; }
+
+.warning { color: var(--error); font-size: 0.95rem; margin-top: 1.5rem; height: 1.5rem; font-weight: 500; }
+
+#video-container { 
+    aspect-ratio: 16/9; margin-top: 2rem; border-radius: 1.5rem; 
+    background: #000; display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(255,255,255,0.05); overflow: hidden;
+}

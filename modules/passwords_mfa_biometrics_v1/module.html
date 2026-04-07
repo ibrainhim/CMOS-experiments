@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passwords, MFA &amp; Biometrics — CMOS</title>
+    <link rel="stylesheet" href="../../sdk/ui/ui.css">
+    <link rel="stylesheet" href="module.css">
+</head>
+
+<body>
+
+    <!-- TOPBAR -->
+    <header id="topbar">
+        <div class="tb-left">
+            <img src="logo.png" alt="Logo" class="tb-logo">
+            <div class="tb-sep"></div>
+            <span class="tb-title" data-en="Passwords, MFA & Biometrics"
+                data-ar="كلمات المرور، المصادقة الثنائية والمقاييس الحيوية">Passwords, MFA &amp; Biometrics</span>
+        </div>
+        <div class="tb-right">
+            <div class="tb-btn" id="ctl-lang" title="Language">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="12" r="10" />
+                    <path
+                        d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10A15.3 15.3 0 0 1 12 2z" />
+                </svg>
+                <div class="lang-dd" id="lang-dd">
+                    <div class="lang-opt sel">English</div>
+                    <div class="lang-opt">Arabic</div>
+                    <div class="lang-opt">French</div>
+                    <div class="lang-opt">German</div>
+                </div>
+            </div>
+            <div class="tb-btn" id="ctl-audio" title="Audio">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                </svg>
+            </div>
+            <div class="tb-btn" id="ctl-fs" title="Fullscreen">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path
+                        d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+                </svg>
+            </div>
+            <span class="tb-step" id="step-ct">1 / 10</span>
+        </div>
+    </header>
+
+    <!-- PROGRESS -->
+    <div id="pbar" style="width:0%"></div>
+
+    <!-- STAGE -->
+    <div id="stage">
+
+        <!-- 1. HERO -->
+        <section class="sc on" data-sc="hero" id="s-hero">
+            <div class="hero-tag" data-en="IT Help Desk Role" data-ar="دور مكتب مساعدة تكنولوجيا المعلومات">IT Help Desk
+                Role</div>
+            <h1 class="hero-h1" data-en="Passwords, MFA & Biometrics"
+                data-ar="كلمات المرور، المصادقة الثنائية والمقاييس الحيوية">Passwords, MFA<br>&amp; Biometrics</h1>
+            <p class="hero-p"
+                data-en="You are the front line. When users can't log in, they call you. When attackers want in, they target you. This module builds the knowledge to handle both."
+                data-ar="أنت خط الدفاع الأول. عندما لا يستطيع المستخدمون تسجيل الدخول، يتصلون بك. وعندما يريد المهاجمون الدخول، يستهدفونك. تبني هذه الوحدة المعرفة للتعامل مع كليهما.">
+                You are the front line. When users can't log in, they call you. When attackers want in, they target you.
+                This module builds the knowledge to handle both.</p>
+            <div class="hero-meta">
+                <div class="hero-meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    ~12 min
+                </div>
+                <div class="hero-meta-item" data-en="Integrity tracked" data-ar="تتبع النزاهة">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                    Integrity tracked
+                </div>
+                <div class="hero-meta-item" data-en="10 sections" data-ar="10 أقسام">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="3" width="20" height="14" rx="2" />
+                        <line x1="8" x2="16" y1="21" y2="21" />
+                        <line x1="12" x2="12" y1="17" y2="21" />
+                    </svg>
+                    10 sections
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. BRIEFING -->
+        <section class="sc" data-sc="brief" id="s-brief">
+            <div>
+                <div class="section-label" data-en="Threat Landscape" data-ar="مشهد التهديدات">Threat Landscape</div>
+                <div class="section-h" data-en="Why this matters right now" data-ar="لماذا هذا مهم الآن">Why this
+                    matters right now</div>
+                <div class="section-sub"
+                    data-en="Credential-based attacks are the most common initial access vector. These numbers are from real incident data — they define the threat you face daily."
+                    data-ar="تعد الهجمات المستندة إلى أوراق الاعتماد أكثر نواقل الوصول الأولية شيوعاً. هذه الأرقام مأخوذة من بيانات حوادث حقيقية - وهي تحدد التهديد الذي تواجهه يومياً.">
+                    Credential-based attacks are the most common initial access vector. These numbers are from real
+                    incident data — they define the threat you face daily.</div>
+            </div>
+            <div class="stat-row">
+                <div class="stat-card">
+                    <div class="stat-val red" data-ct="83">0</div>
+                    <div class="stat-desc"
+                        data-en="% of breaches involve stolen or weak credentials (Verizon DBIR 2024)"
+                        data-ar="% من الاختراقات تشمل أوراق اعتماد مسروقة أو ضعيفة (تقرير فيرايزون 2024)">% of breaches
+                        involve stolen or weak credentials (Verizon DBIR 2024)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val amber" data-ct="207">0</div>
+                    <div class="stat-desc"
+                        data-en="Average days to identify a credential compromise — over 6 months of silent access"
+                        data-ar="متوسط الأيام لتحديد اختراق أوراق الاعتماد - أكثر من 6 أشهر من الوصول الصامت">Average
+                        days to identify a credential compromise — over 6 months of silent access</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val green" data-ct="99">0</div>
+                    <div class="stat-desc" data-en="% of account takeover attacks blocked when MFA is properly enabled"
+                        data-ar="% من هجمات الاستيلاء على الحساب يتم حظرها عند تفعيل المصادقة الثنائية بشكل صحيح">% of
+                        account takeover attacks blocked when MFA is properly enabled</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val info" data-ct="4">0</div>
+                    <div class="stat-desc"
+                        data-en="Seconds — average time for an attacker to use a purchased credential after acquisition"
+                        data-ar="ثوانٍ - متوسط الوقت الذي يستغرقه المهاجم لاستخدام ورقة اعتماد تم شراؤها بعد الاستحواذ عليها">
+                        Seconds — average time for an attacker to use a purchased credential after acquisition</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PASSWORD LAB -->
+        <section class="sc" data-sc="pw" id="s-pw">
+            <div>
+                <div class="section-label" data-en="Interactive Lab" data-ar="مختبر تفاعلي">Interactive Lab</div>
+                <div class="section-h" data-en="Test a password. Watch it crack."
+                    data-ar="اختبر كلمة المرور. شاهد مدى سهولة كسرها.">Test a password. Watch it crack.</div>
+                <div class="section-sub"
+                    data-en="Type anything below. The analyser runs real-time entropy calculation against a 100 billion guess/sec GPU cluster model."
+                    data-ar="اكتب أي شيء أدناه. يقوم المحلل بإجراء حساب إنتروبيا في الوقت الفعلي مقابل نموذج مجموعة GPU بقوة 100 مليار تخمين في الثانية.">
+                    Type anything below. The analyser runs real-time entropy calculation against a 100 billion guess/sec
+                    GPU cluster model.</div>
+            </div>
+            <div class="pw-box">
+                <div class="pw-row">
+                    <span class="pw-prompt">$</span>
+                    <input type="text" class="pw-field" id="pw-in" placeholder="type a password..."
+                        data-en-ph="type a password..." data-ar-ph="اكتب كلمة مرور..." autocomplete="off"
+                        spellcheck="false">
+                </div>
+                <div class="pw-grid">
+                    <div>
+                        <div class="pw-stat-label" data-en="Entropy" data-ar="الإنتروبيا">Entropy</div>
+                        <div class="pw-stat-val bad" id="pw-e">0 bits</div>
+                    </div>
+                    <div>
+                        <div class="pw-stat-label" data-en="Crack Time" data-ar="وقت الكسر">Crack Time</div>
+                        <div class="pw-stat-val bad" id="pw-t">instant</div>
+                    </div>
+                    <div>
+                        <div class="pw-stat-label" data-en="Grade" data-ar="الدرجة">Grade</div>
+                        <div class="pw-stat-val bad" id="pw-g">F</div>
+                    </div>
+                </div>
+                <div class="pw-bar-wrap">
+                    <div class="pw-bar-track">
+                        <div class="pw-bar-fill" id="pw-b" style="width:0%;background:var(--danger)"></div>
+                    </div>
+                </div>
+                <div class="pw-msg" id="pw-m"></div>
+            </div>
+        </section>
+
+        <!-- 4. PHISHING EMAIL -->
+        <section class="sc" data-sc="phish" id="s-phish">
+            <div>
+                <div class="section-label" style="color:var(--danger)" data-en="Threat Simulation"
+                    data-ar="محاكاة التهديد">Threat Simulation</div>
+                <div class="section-h" data-en="Find the 5 red flags in this email"
+                    data-ar="ابحث عن 5 علامات حمراء في هذا البريد الإلكتروني">Find the 5 red flags in this email</div>
+                <div class="section-sub"
+                    data-en="This email arrived in a colleague's inbox. Click every suspicious element to tag it."
+                    data-ar="وصل هذا البريد الإلكتروني إلى صندوق بريد أحد الزملاء. انقر على كل عنصر مريب لتمييزه.">This
+                    email arrived in a colleague's inbox. Click every suspicious element to tag it.</div>
+            </div>
+            <div class="email-frame">
+                <div class="email-bar">
+                    <div class="ef"><span class="ef-k" data-en="From" data-ar="من">From</span><span class="ef-v"><span
+                                class="rf" data-f="0">IT-Security@c0rp-helpdesk.net<span class="rf-tip">Domain mismatch.
+                                    Your company's domain is corp.com — this is a lookalike domain (c0rp-helpdesk.net)
+                                    registered to impersonate internal IT.</span></span></span></div>
+                    <div class="ef"><span class="ef-k" data-en="To" data-ar="إلى">To</span><span
+                            class="ef-v">sarah.jones@corp.com</span></div>
+                    <div class="ef"><span class="ef-k" data-en="Subject" data-ar="الموضوع">Subject</span><span
+                            class="ef-v"><span class="rf" data-f="1">[URGENT] Your account will be suspended in 24
+                                hours<span class="rf-tip">Manufactured urgency. Legitimate IT departments do not
+                                    threaten account suspension without prior formal notice through official
+                                    channels.</span></span></span></div>
+                </div>
+                <div class="email-content">
+                    <div class="email-subject" data-en="Action Required: Verify Your Identity or Lose Access"
+                        data-ar="مطلوب اتخاذ إجراء: تحقق من هويتك أو افقد الوصول">Action Required: Verify Your Identity
+                        or Lose Access</div>
+                    <p data-en="Dear Sarah," data-ar="عزيزتي سارة،">Dear Sarah,</p>
+                    <br>
+                    <p data-en="Our security systems have detected unusual sign-in activity on your account. As a precautionary measure, your access will be revoked within 24 hours."
+                        data-ar="اكتشفت أنظمة الأمان لدينا نشاط تسجيل دخول غير عادي على حسابك. كإجراء احترازي، سيتم إلغاء وصولك خلال 24 ساعة.">
+                        Our security systems have detected <span class="rf" data-f="2">unusual sign-in activity from IP
+                            185.220.101.42<span class="rf-tip">Scare tactic. Legitimate security alerts never include
+                                raw IP addresses in user-facing emails — this is designed to trigger panic and bypass
+                                critical thinking.</span></span> on your account. As a precautionary measure, your
+                        access will be revoked within 24 hours.</p>
+                    <br>
+                    <p data-en="To avoid disruption, verify your identity immediately:"
+                        data-ar="لتجنب الانقطاع، تحقق من هويتك على الفور:">To avoid disruption, verify your identity
+                        immediately:</p>
+                    <br>
+                    <p style="margin-left:16px"><span class="rf"
+                            data-f="3"><u>http://corp-verify-id.tk/validate?token=AX4k92z&amp;user=sarah.jones</u><span
+                                class="rf-tip">Malicious link. The .tk domain is a free TLD commonly used in phishing. A
+                                legitimate corporate verification would use corp.com or a known SSO provider
+                                domain.</span></span></p>
+                    <br>
+                    <p data-en="If you believe this is an error, please do NOT contact the IT Help Desk directly as this may delay the investigation."
+                        data-ar="إذا كنت تعتقد أن هذا خطأ، يرجى عدم الاتصال بمكتب مساعدة تكنولوجيا المعلومات مباشرة لأن هذا قد يؤخر التحقيق.">
+                        If you believe this is an error, please <span class="rf" data-f="4">do NOT contact the IT Help
+                            Desk directly<span class="rf-tip">Isolation tactic. The attacker instructs the user not to
+                                verify with IT — because IT would immediately identify this as phishing. Always verify
+                                suspicious requests through official channels.</span></span> as this may delay the
+                        investigation.</p>
+                    <br>
+                    <p data-en="Regards, IT Security Team" data-ar="مع التحيات، فريق أمن تكنولوجيا المعلومات">
+                        Regards,<br>IT Security Team<br>Corporate Services</p>
+                </div>
+                <div class="email-footer"><span data-en="Identified:" data-ar="تم تحديدها:">Identified:</span> <span
+                        class="ct" id="f-ct">0</span> / 5 &mdash; <span id="f-st" data-en="keep looking"
+                        data-ar="استمر في البحث">keep looking</span></div>
+            </div>
+        </section>
+
+        <!-- 5. MFA TIERS -->
+        <section class="sc" data-sc="mfa" id="s-mfa">
+            <div>
+                <div class="section-label" data-en="Factor Hierarchy" data-ar="تسلسل العوامل">Factor Hierarchy</div>
+                <div class="section-h" data-en="Not all MFA is created equal"
+                    data-ar="ليست كل المصادقات الثنائية متساوية">Not all MFA is created equal</div>
+                <div class="section-sub"
+                    data-en="Click each tier to reveal its real-world attack surface. Expand at least 3 to continue."
+                    data-ar="انقر على كل طبقة للكشف عن سطح الهجوم في العالم الحقيقي. قم بتوسيع 3 طبقات على الأقل للاستمرار.">
+                    Click each tier to reveal its real-world attack surface. Expand at least 3 to continue.</div>
+            </div>
+            <div class="mfa-grid">
+                <div class="mfa-card" data-tier="0">
+                    <div class="mfa-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-5.93-5.93A19.79 19.79 0 0 1 2.18 4.18 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                        </svg></div>
+                    <h4 data-en="SMS OTP" data-ar="الرمز لمرة واحدة عبر الرسائل القصيرة">SMS OTP</h4>
+                    <div class="mfa-risk r-high" data-en="High Risk" data-ar="خطر مرتفع">High Risk</div>
+                    <div class="mfa-detail"
+                        data-en="6-digit code via SMS. Weakest common MFA — interceptable via multiple documented attack vectors."
+                        data-ar="رمز مكون من 6 أرقام عبر الرسائل القصيرة. أضعف أنواع المصادقة الشائعة - يمكن اعتراضه عبر نواقل هجوم متعددة موثقة.">
+                        6-digit code via SMS. Weakest common MFA — interceptable via multiple documented attack vectors.
+                    </div>
+                    <div class="mfa-attack"
+                        data-en="SIM swapping, SS7 protocol interception, and real-time phishing proxies (Evilginx) relay the code before expiry."
+                        data-ar="تبديل بطاقة SIM، واعتراض بروتوكول SS7، ووكلاء التصيد في الوقت الفعلي (Evilginx) الذين ينقلون الرمز قبل انتهاء صلاحيته.">
+                        SIM swapping, SS7 protocol interception, and real-time phishing proxies (Evilginx) relay the
+                        code before expiry.</div>
+                </div>
+                <div class="mfa-card" data-tier="1">
+                    <div class="mfa-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="5" y="2" width="14" height="20" rx="2" />
+                            <line x1="12" y1="18" x2="12.01" y2="18" />
+                        </svg></div>
+                    <h4 data-en="Push Notification" data-ar="إشعارات الدفع">Push Notification</h4>
+                    <div class="mfa-risk r-med" data-en="Moderate" data-ar="متوسط">Moderate</div>
+                    <div class="mfa-detail"
+                        data-en="App-based approval prompt. Convenient but susceptible to MFA fatigue — a documented and actively exploited attack."
+                        data-ar="مطالبة الموافقة المستندة إلى التطبيق. مريحة ولكنها عرضة لإرهاق المصادقة - وهو هجوم موثق ويتم استغلاله بنشاط.">
+                        App-based approval prompt. Convenient but susceptible to MFA fatigue — a documented and actively
+                        exploited attack.</div>
+                    <div class="mfa-attack"
+                        data-en="MFA Fatigue: attackers spam approval requests until a frustrated user taps Approve. Used in the Uber and NVIDIA breaches (Lapsus$)."
+                        data-ar="إرهاق المصادقة: يرسل المهاجمون طلبات موافقة بشكل متكرر حتى ينقر المستخدم المحبط على موافقة. استُخدم في اختراقات أوبر وإنفيديا.">
+                        MFA Fatigue: attackers spam approval requests until a frustrated user taps Approve. Used in the
+                        Uber and NVIDIA breaches (Lapsus$).</div>
+                </div>
+                <div class="mfa-card" data-tier="2">
+                    <div class="mfa-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12 6 12 12 16 14" />
+                        </svg></div>
+                    <h4 data-en="TOTP App" data-ar="تطبيق TOTP">TOTP App</h4>
+                    <div class="mfa-risk r-low" data-en="Lower Risk" data-ar="خطر منخفض">Lower Risk</div>
+                    <div class="mfa-detail"
+                        data-en="Time-based 6-digit codes. Strongly better than SMS but still vulnerable to real-time relay in sophisticated phishing."
+                        data-ar="رموز مكونة من 6 أرقام تعتمد على الوقت. أفضل بكثير من الرسائل القصيرة ولكنها لا تزال عرضة للترحيل في الوقت الفعلي في عمليات التصيد المعقدة.">
+                        Time-based 6-digit codes. Strongly better than SMS but still vulnerable to real-time relay in
+                        sophisticated phishing.</div>
+                    <div class="mfa-attack"
+                        data-en="Evilginx-style AITM proxy: attacker creates a site clone and relays the TOTP code to the real server within its 30-second validity window."
+                        data-ar="وكيل AITM بأسلوب Evilginx: ينشئ المهاجم نسخة طبق الأصل من الموقع ويرحل رمز TOTP إلى الخادم الحقيقي خلال نافذة الصلاحية التي تبلغ 30 ثانية.">
+                        Evilginx-style AITM proxy: attacker creates a site clone and relays the TOTP code to the real
+                        server within its 30-second validity window.</div>
+                </div>
+                <div class="mfa-card" data-tier="3">
+                    <div class="mfa-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg></div>
+                    <h4 data-en="FIDO2 Hardware Key" data-ar="مفتاح أمان FIDO2">FIDO2 Hardware Key</h4>
+                    <div class="mfa-risk r-vlow" data-en="Very Low" data-ar="خطر منخفض جداً">Very Low</div>
+                    <div class="mfa-detail"
+                        data-en="Physical USB/NFC key (YubiKey, Titan). Private key never leaves the device — challenge-response is cryptographically bound to the origin domain."
+                        data-ar="مفتاح USB/NFC فعلي. لا يغادر المفتاح الخاص الجهاز أبداً - ترتبط الاستجابة للتحدي تشفيراً بالنطاق الأصلي.">
+                        Physical USB/NFC key (YubiKey, Titan). Private key never leaves the device — challenge-response
+                        is cryptographically bound to the origin domain.</div>
+                    <div class="mfa-attack"
+                        data-en="The key refuses to sign for a phishing domain, even one that looks identical. Domain-binding makes relay attacks architecturally impossible."
+                        data-ar="يرفض المفتاح التوقيع لنطاق تصيد، حتى لو كان يبدو متطابقاً. الربط بالنطاق يجعل هجمات الترحيل مستحيلة معمارياً.">
+                        The key refuses to sign for a phishing domain, even one that looks identical. Domain-binding
+                        makes relay attacks architecturally impossible.</div>
+                </div>
+                <div class="mfa-card" data-tier="4">
+                    <div class="mfa-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            <polyline points="9 12 11 14 15 10" />
+                        </svg></div>
+                    <h4 data-en="Passkeys" data-ar="مفاتيح المرور">Passkeys</h4>
+                    <div class="mfa-risk r-none" data-en="Phishing-Proof" data-ar="مقاوم للتصيد">Phishing-Proof</div>
+                    <div class="mfa-detail"
+                        data-en="Passwordless FIDO2 standard. Private key on device TPM. No password to phish, relay, or replay. Authentication fails at non-genuine origins by design."
+                        data-ar="معيار FIDO2 بدون كلمة مرور. المفتاح الخاص على TPM للجهاز. لا توجد كلمة مرور للتصيد أو الترحيل. تفشل المصادقة عند المصادر غير الأصلية بحكم التصميم.">
+                        Passwordless FIDO2 standard. Private key on device TPM. No password to phish, relay, or replay.
+                        Authentication fails at non-genuine origins by design.</div>
+                    <div class="mfa-attack"
+                        data-en="No known practical phishing attack. Threat surface shifts to physical device theft and SIM-swap for recovery — both dramatically harder to scale."
+                        data-ar="لا يوجد هجوم تصيد عملي معروف. ينتقل سطح التهديد إلى سرقة الجهاز الفعلي وتبديل بطاقة SIM لـلاسترداد - وكلاهما أصعب بكثير في التوسع.">
+                        No known practical phishing attack. Threat surface shifts to physical device theft and SIM-swap
+                        for recovery — both dramatically harder to scale.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. THE CALL -->
+        <section class="sc" data-sc="call" id="s-call">
+            <div>
+                <div class="section-label" style="color:var(--danger)" data-en="Social Engineering Scenario"
+                    data-ar="سيناريو الهندسة الاجتماعية">Social Engineering Scenario</div>
+                <div class="section-h" data-en="An incoming call. Make the right decision at each step."
+                    data-ar="مكالمة واردة. اتخذ القرار الصحيح في كل خطوة.">An incoming call. Make the right decision at
+                    each step.</div>
+            </div>
+            <div class="call-grid">
+                <div class="call-phone">
+                    <div class="call-top">
+                        <div class="call-dot"></div><span class="call-top-text" data-en="INCOMING"
+                            data-ar="واردة">INCOMING</span><span class="call-top-id" id="call-timer">00:00</span>
+                    </div>
+                    <div class="call-waves">
+                        <div class="cw"></div>
+                        <div class="cw"></div>
+                        <div class="cw"></div>
+                        <div class="cw"></div>
+                        <div class="cw"></div>
+                        <div class="cw"></div>
+                        <div class="cw"></div>
+                    </div>
+                    <div class="call-caller">
+                        <div class="call-name" data-en="David Chen" data-ar="ديفيد تشن">David Chen</div>
+                        <div class="call-dept" data-en="VP of Operations (unverified)"
+                            data-ar="نائب رئيس العمليات (غير محقق)">VP of Operations (unverified)</div>
+                        <div class="call-time" data-en="Call in progress" data-ar="المكالمة جارية">Call in progress
+                        </div>
+                    </div>
+                </div>
+                <div class="call-right">
+                    <div class="call-msgs" id="call-msgs"></div>
+                    <div class="call-opts" id="call-opts"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. QUIZ -->
+        <section class="sc" data-sc="quiz" id="s-quiz">
+            <div class="quiz-box">
+                <div class="section-label" data-en="Knowledge Check" data-ar="اختبار المعرفة">Knowledge Check</div>
+                <h2 data-en="A junior colleague asks why they can't just reset a VP's MFA over the phone when they're clearly locked out before a meeting. What is the correct answer?"
+                    data-ar="يسأل زميل مبتدئ لماذا لا يمكنهم ببساطة إعادة تعيين المصادقة الثنائية لنائب الرئيس عبر الهاتف عندما يكون مقفلاً بوضوح قبل الاجتماع. ما هي الإجابة الصحيحة؟">
+                    A junior colleague asks why they can't just reset a VP's MFA over the phone when they're clearly
+                    locked out before a meeting. What is the correct answer?</h2>
+                <div class="qc-list" id="qc-list">
+                    <div class="qc" data-ok="false"
+                        data-fb="Seniority does not override policy. Urgency and authority are the attacker's primary levers."
+                        data-ar-fb="الأقدمية لا تلغي السياسة. الاستعجال والسلطة هي الأدوات الرئيسية للمهاجم."
+                        data-en="VPs are trusted — the risk is low for senior staff"
+                        data-ar="يتم الوثوق بنواب الرئيس - المخاطر منخفضة للموظفين الكبار">
+                        <div class="qc-l">A</div>VPs are trusted — the risk is low for senior staff
+                    </div>
+                    <div class="qc" data-ok="false"
+                        data-fb="Escalating doesn't resolve the core issue. Identity verification must happen before any action regardless of who decides."
+                        data-ar-fb="التصعيد لا يحل المشكلة الأساسية. يجب أن يحدث التحقق من الهوية قبل أي إجراء بغض النظر عمن يقرر."
+                        data-en="Ask your manager first, then follow their guidance"
+                        data-ar="اسأل مديرك أولاً، ثم اتبع توجيهاته">
+                        <div class="qc-l">B</div>Ask your manager first, then follow their guidance
+                    </div>
+                    <div class="qc" data-ok="true"
+                        data-fb="Correct. Seniority never overrides verification. Identity must be confirmed out-of-band, and any MFA bypass requires security team sign-off per policy — regardless of urgency. This is how Uber, NVIDIA, and Twilio were breached: attackers impersonated executives to bypass process."
+                        data-ar-fb="صحيح. الأقدمية لا تلغي التحقق أبداً. يجب تأكيد الهوية خارج النطاق، وأي تجاوز للمصادقة يتطلب موافقة فريق الأمن - بغض النظر عن الاستعجال."
+                        data-en="Seniority does not override verification. Identity must be confirmed out-of-band, and MFA bypass requires security team approval — regardless of urgency"
+                        data-ar="الأقدمية لا تلغي التحقق. يجب تأكيد الهوية خارج النطاق، ويتطلب تجاوز المصادقة موافقة فريق الأمن - بغض النظر عن الاستعجال">
+                        <div class="qc-l">C</div>Seniority does not override verification. Identity must be confirmed
+                        out-of-band, and MFA bypass requires security team approval — regardless of urgency
+                    </div>
+                    <div class="qc" data-ok="false"
+                        data-fb="Employee ID can be easily researched. It is not a sufficient identity verification factor for MFA bypass."
+                        data-ar-fb="يمكن البحث بسهولة عن معرف الموظف. إنه ليس عاملاً كافياً للتحقق من الهوية لتجاوز المصادقة."
+                        data-en="If the caller provides their employee ID, that's sufficient verification to proceed"
+                        data-ar="إذا قدم المتصل معرف الموظف الخاص به، فهذا تحقق كافٍ للمتابعة">
+                        <div class="qc-l">D</div>If the caller provides their employee ID, that's sufficient
+                        verification to proceed
+                    </div>
+                </div>
+                <div class="qfb" id="qfb"></div>
+            </div>
+        </section>
+
+        <!-- 8. TAKEAWAYS -->
+        <section class="sc" data-sc="take" id="s-take">
+            <div>
+                <div class="section-label" data-en="Key Takeaways" data-ar="النتائج الرئيسية">Key Takeaways</div>
+                <div class="section-h" data-en="Six principles you carry out of this room"
+                    data-ar="ستة مبادئ تحملها معك من هذه الغرفة">Six principles you carry out of this room</div>
+            </div>
+            <div class="tk-grid">
+                <div class="tk">
+                    <div class="tk-n">01</div>
+                    <h4 data-en="Urgency is not authority" data-ar="الاستعجال ليس سلطة">Urgency is not authority</h4>
+                    <p data-en="Pressure and claimed seniority are the attacker's primary tools. Policy is the circuit breaker — always follow it regardless of who is asking."
+                        data-ar="الضغط والادعاء بالأقدمية هما أدوات المهاجم الرئيسية. السياسة هي قاطع الدائرة - اتبعها دائماً بغض النظر عمن يطلب.">
+                        Pressure and claimed seniority are the attacker's primary tools. Policy is the circuit breaker —
+                        always follow it regardless of who is asking.</p>
+                </div>
+                <div class="tk">
+                    <div class="tk-n">02</div>
+                    <h4 data-en="No MFA bypass without out-of-band verification"
+                        data-ar="لا تجاوز للمصادقة بدون تحقق خارج النطاق">No MFA bypass without out-of-band verification
+                    </h4>
+                    <p data-en="Identity must be confirmed through a channel you initiate, not the one the caller initiated. Call back a known number from your ITSM system."
+                        data-ar="يجب تأكيد الهوية من خلال قناة تبدأها أنت، وليس تلك التي بدأها المتصل. اتصل مرة أخرى برقم معروف من نظام ITSM الخاص بك.">
+                        Identity must be confirmed through a channel you initiate, not the one the caller initiated.
+                        Call back a known number from your ITSM system.</p>
+                </div>
+                <div class="tk">
+                    <div class="tk-n">03</div>
+                    <h4 data-en="Unique credentials everywhere" data-ar="أوراق اعتماد فريدة في كل مكان">Unique
+                        credentials everywhere</h4>
+                    <p data-en="Password reuse turns one breach into a cascade. Enterprise password managers eliminate this risk at scale — mandate and enforce them."
+                        data-ar="إعادة استخدام كلمة المرور يحول اختراقاً واحداً إلى سلسلة. تقضي مديري كلمات مرور المؤسسات على هذه المخاطر - فرضها وتنفيذها.">
+                        Password reuse turns one breach into a cascade. Enterprise password managers eliminate this risk
+                        at scale — mandate and enforce them.</p>
+                </div>
+                <div class="tk">
+                    <div class="tk-n">04</div>
+                    <h4 data-en="Match MFA tier to account sensitivity" data-ar="طابق طبقة المصادقة مع حساسية الحساب">
+                        Match MFA tier to account sensitivity</h4>
+                    <p data-en="SMS for a standard user is acceptable. SMS for a privileged admin is a critical gap. Hardware keys for admin, TOTP minimum for all others."
+                        data-ar="الرسائل القصيرة للمستخدم العادي مقبولة. الرسائل القصيرة لمسؤول متميز هي فجوة حرجة. مفاتيح الأجهزة للمسؤول، والحد الأدنى TOTP للآخرين.">
+                        SMS for a standard user is acceptable. SMS for a privileged admin is a critical gap. Hardware
+                        keys for admin, TOTP minimum for all others.</p>
+                </div>
+                <div class="tk">
+                    <div class="tk-n">05</div>
+                    <h4 data-en="Phishing-resistant means domain-bound" data-ar="مقاوم للتصيد يعني مرتبط بالنطاق">
+                        Phishing-resistant means domain-bound</h4>
+                    <p data-en="Only FIDO2-based MFA (hardware keys, passkeys) is truly phishing-resistant. Everything else can be relayed in real time."
+                        data-ar="المصادقة المستندة إلى FIDO2 فقط هي المقاومة حقاً للتصيد. يمكن ترحيل أي شيء آخر في الوقت الفعلي.">
+                        Only FIDO2-based MFA (hardware keys, passkeys) is truly phishing-resistant. Everything else can
+                        be relayed in real time.</p>
+                </div>
+                <div class="tk">
+                    <div class="tk-n">06</div>
+                    <h4 data-en="Document every exception" data-ar="وثق كل استثناء">Document every exception</h4>
+                    <p data-en="Untracked policy deviations become audit findings. Log who approved it, when, and why — no exceptions to the exception process."
+                        data-ar="تتحول انحرافات السياسة غير المتتبعة إلى نتائج تدقيق. سجل من وافق، متى ولماذا - لا استثناءات لـعملية الاستثناء.">
+                        Untracked policy deviations become audit findings. Log who approved it, when, and why — no
+                        exceptions to the exception process.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. COMPLETE -->
+        <section class="sc" data-sc="done" id="s-done">
+            <div class="done-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                </svg></div>
+            <h1 data-en="Module Complete" data-ar="اكتملت الوحدة">Module Complete</h1>
+            <p data-en="Your session has been submitted to the CMOS compliance aggregator. Your engagement and integrity record is now part of your training profile."
+                data-ar="تم إرسال جلستك إلى مجمّع امتثال CMOS. سجل مشاركتك ونزاهتك هو الآن جزء من ملفك التدريبي.">Your
+                session has been submitted to the CMOS compliance aggregator. Your engagement and integrity record is
+                now part of your training profile.</p>
+            <div class="done-stats">
+                <div class="ds">
+                    <div class="ds-v" id="d-verdict" style="color:var(--safe)">—</div>
+                    <div class="ds-l" data-en="Integrity" data-ar="النزاهة">Integrity</div>
+                </div>
+                <div class="ds">
+                    <div class="ds-v" id="d-steps">7/7</div>
+                    <div class="ds-l" data-en="Steps" data-ar="الخطوات">Steps</div>
+                </div>
+                <div class="ds">
+                    <div class="ds-v" style="color:var(--warn)" id="d-mode" data-en="Engage" data-ar="تشغيل">Engage
+                    </div>
+                    <div class="ds-l" data-en="Mode" data-ar="الوضع">Mode</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. FEEDBACK -->
+        <section class="sc" data-sc="fb" id="s-fb">
+            <div class="fb-box">
+                <div class="section-label" data-en="Feedback" data-ar="التعليقات">Feedback</div>
+                <h2 data-en="How useful was this module?" data-ar="ما مدى فائدة هذه الوحدة؟">How useful was this module?
+                </h2>
+                <p class="fb-sub" data-en="Your feedback shapes the next version of this training."
+                    data-ar="تعليقاتك تساهم في تحسين النسخة القادمة من هذا التدريب.">Your feedback shapes the next
+                    version of this training.</p>
+                <div class="stars" id="stars">
+                    <div class="star" data-v="1"><svg viewBox="0 0 24 24" fill="currentColor">
+                            <polygon
+                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                        </svg></div>
+                    <div class="star" data-v="2"><svg viewBox="0 0 24 24" fill="currentColor">
+                            <polygon
+                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                        </svg></div>
+                    <div class="star" data-v="3"><svg viewBox="0 0 24 24" fill="currentColor">
+                            <polygon
+                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                        </svg></div>
+                    <div class="star" data-v="4"><svg viewBox="0 0 24 24" fill="currentColor">
+                            <polygon
+                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                        </svg></div>
+                    <div class="star" data-v="5"><svg viewBox="0 0 24 24" fill="currentColor">
+                            <polygon
+                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                        </svg></div>
+                </div>
+                <textarea class="fb-ta" id="fb-ta" placeholder="Any comments for the training team..."
+                    data-en-ph="Any comments for the training team..."
+                    data-ar-ph="أي تعليقات لفريق التدريب..."></textarea>
+                <button class="fb-submit" id="fb-btn" data-en="Submit" data-ar="إرسال">Submit</button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <div id="bnav">
+        <button class="nb" id="pv">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="15 18 9 12 15 6" />
+            </svg>
+            <span data-en="Back" data-ar="عودة">Back</span>
+        </button>
+        <span class="bnav-label" id="sc-label">Welcome</span>
+        <button class="nb" id="nx">
+            <span data-en="Continue" data-ar="استمرار">Continue</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="9 18 15 12 9 6" />
+            </svg>
+        </button>
+    </div>
+
+    <script src="../../sdk/sdk.bundle.js"></script>
+    <script src="module.js"></script>
+</body>
+
+</html>

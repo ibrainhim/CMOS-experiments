@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMOS SDK - Public Documentation</title>
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+    <!-- Markdown Parser -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --sidebar: #f9fafb;
+            --accent: #111827;
+            --text: #111827;
+            --text-muted: #6b7280;
+            --border: #eceef1;
+            --code-bg: #f8fafc;
+            --code-text: #334155;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', -apple-system, system-ui, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Sidebar */
+        aside {
+            width: 220px;
+            background-color: var(--sidebar);
+            border-right: 1px solid var(--border);
+            padding: 2.5rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        nav li {
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.35rem;
+            cursor: pointer;
+            transition: 0.1s;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 400;
+        }
+
+        nav li:hover {
+            background-color: #f1f5f9;
+            color: var(--text);
+        }
+
+        nav li.active {
+            background-color: #f1f5f9;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            padding: 4rem 5rem;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+
+        #content {
+            max-width: 680px;
+            margin: 0 auto;
+            line-height: 1.6;
+            font-size: 0.92rem;
+        }
+
+        /* Markdown Styling */
+        #content h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            letter-spacing: -0.02em;
+            color: #0f172a;
+        }
+
+        #content h2 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-top: 3.5rem;
+            color: #0f172a;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        #content h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-top: 2rem;
+            color: #1e293b;
+        }
+
+        #content p {
+            margin-bottom: 1.1rem;
+            color: #475569;
+        }
+
+        #content code {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--code-bg);
+            padding: 0.12rem 0.25rem;
+            border-radius: 0.2rem;
+            font-size: 0.82em;
+            border: 1px solid #f1f5f9;
+            color: #0f172a;
+        }
+
+        #content pre {
+            background: var(--code-bg);
+            padding: 1.25rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border);
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        #content pre code {
+            border: none;
+            padding: 0;
+            background: transparent;
+            color: var(--code-text);
+            line-height: 1.45;
+            font-size: 0.84em;
+        }
+
+        #content ul {
+            margin-bottom: 1.1rem;
+            padding-left: 1.2rem;
+            list-style-type: disc;
+        }
+
+        #content li {
+            margin-bottom: 0.35rem;
+            color: #475569;
+        }
+
+        #content blockquote {
+            border-left: 3px solid #e2e8f0;
+            padding-left: 1.2rem;
+            margin-left: 0;
+            font-style: italic;
+            color: var(--text-muted);
+        }
+
+        /* Tables */
+        #content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5rem;
+            font-size: 0.82rem;
+        }
+
+        #content th {
+            text-align: left;
+            background: #f8fafc;
+            padding: 0.65rem;
+            border: 1px solid var(--border);
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        #content td {
+            padding: 0.65rem;
+            border: 1px solid var(--border);
+            color: #475569;
+        }
+
+        /* Animation */
+        .fade-in {
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #cbd5e1;
+        }
+    </style>
+</head>
+
+<body>
+    <aside>
+        <div class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            CMOS SDK
+        </div>
+        <nav>
+            <ul>
+                <li data-page="api.md" class="active">API Reference</li>
+                <li data-page="protectors.md">Protectors</li>
+                <li data-page="config.md">Configuration</li>
+                <li data-page="signals.md">Signal Schemas</li>
+            </ul>
+        </nav>
+        <div style="margin-top: auto; font-size: 0.8rem; color: var(--text-muted);">
+            v3.4 Stable (Public)
+        </div>
+    </aside>
+
+    <main>
+        <div id="content" class="fade-in">
+            <!-- Content will be loaded here -->
+            <p>Initializing documentation engine...</p>
+        </div>
+    </main>
+
+    <script>
+        const contentDiv = document.getElementById('content');
+        const navItems = document.querySelectorAll('nav li');
+
+        async function loadPage(page) {
+            try {
+                contentDiv.classList.remove('fade-in');
+                void contentDiv.offsetWidth; // Trigger reflow
+
+                const response = await fetch(page);
+                if (!response.ok) throw new Error('Page not found');
+                const text = await response.text();
+
+                contentDiv.innerHTML = marked.parse(text);
+                contentDiv.classList.add('fade-in');
+
+                navItems.forEach(i => i.classList.toggle('active', i.dataset.page === page));
+            } catch (err) {
+                contentDiv.innerHTML = `<h1>Error</h1><p>Failed to load documentation page: ${page}</p>`;
+            }
+        }
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => loadPage(item.dataset.page));
+        });
+
+        // Load initial page
+        loadPage('api.md');
+    </script>
+</body>
+
+</html>

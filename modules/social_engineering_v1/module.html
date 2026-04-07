@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMOS - Social Engineering</title>
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap">
+    <!-- SDK UI Framework -->
+    <link rel="stylesheet" href="../../sdk/ui/ui.css">
+    <!-- Module Style -->
+    <link rel="stylesheet" href="module.css">
+</head>
+
+<body>
+    <div id="glitch"></div>
+    <div id="cmos-progress-bar"></div>
+
+    <div id="module-container">
+        <!-- Slide 1: Introduction -->
+        <section data-cmos-block="social_intro" class="active">
+            <h1>IDENTIFYING_PSYCHOLOGICAL_VULN</h1>
+            <p id="intro-text">
+                Social engineering is the weaponization of human psychology. It bypasses technical firewalls
+                by manipulating cognitive biases like <em>authority</em>, <em>scarcity</em>, and <em>urgency</em>.
+                Spotting the anomaly before the "click" is your only defense in the modern kill chain.
+            </p>
+            <div id="terminal-log">
+                > scanning_for_threat_vectors...<br>
+                > user_behavioral_engagement_tracking: active
+            </div>
+            <button class="btn" id="btn-intro">INITIALIZE LIVE SCAN</button>
+        </section>
+
+        <!-- Slide 2: Scam Detection -->
+        <section data-cmos-block="scam_detected">
+            <h1>SIMULATED_THREAT_DETECTED</h1>
+            <div class="scam-box">
+                <strong>[!] SOURCE: security-alert-hr.tk</strong><br>
+                <strong>[!] URGENCY: CRITICAL (10 minute revokation)</strong><br><br>
+                Your corporate access is flagged for immediate suspension due to an IR-9 Violation.
+                Please verify your ID immediately at <u>link.hr-corp.tk/verify-access?id=123</u>.
+            </div>
+            <div style="display: flex; gap: 1.5rem; margin-top: 2.5rem;">
+                <button class="btn" id="btn-deny">NEUTRALIZE (REPORT)</button>
+                <button class="btn" id="btn-click-risk" style="color: #666; border-color: #444;">ENGAGE (LINK)</button>
+            </div>
+        </section>
+
+        <!-- Slide 3: Final -->
+        <section data-cmos-block="module_final">
+            <h1>THREAT_NEUTRALIZED</h1>
+            <p>Scanning complete. You successfully identified the red flags (TLD .tk and artificial urgency).</p>
+            <p>Compliance record ready for upload to the CMOS aggregator.</p>
+            <button class="btn" id="btn-final">CLOSE_SESSION</button>
+        </section>
+    </div>
+
+    <!-- 💡 SDK & UI BUNDLES -->
+    <script src="../../sdk/sdk.bundle.js"></script>
+    <script src="../../sdk/ui/ui.js"></script>
+
+    <!-- 🏗️ MODULE IMPLEMENTATION -->
+    <script src="module.js"></script>
+</body>
+
+</html>
